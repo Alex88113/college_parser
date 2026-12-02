@@ -32,11 +32,22 @@ jobs:
         run: |
           uv pip install --system -r requirements.txt
           uv pip install --system -r requirements-testing.txt
+          uv pip install --system -r requirements-dev.txt
 
       - name: Create .env from secret
         run: echo "${{ secrets.SECRETS_FOR_TESTING }}" > .env
+      
       - name: Run ruff linting
         run: uv run ruff check --fix src/college_parser/configs/*.py
-
+        
+      - name: Run Mypy static analizator
+        run: |
+          uv run mypy src/college_parser/configs/user_config.py
+          uv run mypy src/college_parser/configs/redis_config.py
+      
+      - name: Run Ruff linting
+        run: |
+          uv run check --fix src/college_parser/configs/*.py
+       
       - name: Run tests
         run: pytest tests/ -v
