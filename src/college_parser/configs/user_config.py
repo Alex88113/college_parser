@@ -1,9 +1,7 @@
+from functools import lru_cache
 
-from dotenv import load_dotenv
 from pydantic import Field, HttpUrl
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
-load_dotenv()
 
 
 class UserSettings(BaseSettings):
@@ -19,13 +17,17 @@ class UserSettings(BaseSettings):
         case_sensitive=True,
     )
 
-
-config_user = UserSettings()
+@lru_cache(maxsize=1)
+def get_user_settings() -> UserSettings:
+    return UserSettings() # type: ignore[call-arg]
 
 
 def get_user_config() -> dict[str, str]:
+    settings = get_user_settings()
     return {
-        "username": config_user.JOURNAL_NAME,
-        "password": config_user.JOURNAL_PASSWORD,
-        "application_key": config_user.APP_KEY,
+        "username": settings.JOURNAL_NAME,
+        "password": settings.JOURNAL_PASSWORD,
+        "application_key": settings.APP_KEY,
     }
+
+
