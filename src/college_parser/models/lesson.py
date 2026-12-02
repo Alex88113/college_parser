@@ -8,4 +8,4 @@ class GetResponse(BaseModel):
     finished_at: str
     teacher_name: str = Field(min_length=4, max_length=100)
     subject_name: str = Field(min_length=4, max_length=200)
-    room_name: str = Field(min_length=4, max_length=20)
+    room_name: str = Field(min_length=4, max_length=100)

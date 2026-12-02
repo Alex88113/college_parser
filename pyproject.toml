@@ -3,18 +3,18 @@ name = "journal-parser"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 dependencies = [
+    "redis>=5.0.0",
     "aiogram>=3.28.2",
-    "fastapi>=0.136.3",
+    "fastapi[standard]>=0.136.3",
     "httpx>=0.28.1",
     "loguru>=0.7.3",
     "pydantic>=2.13.4",
     "pydantic-settings>=2.14.1",
     "uvicorn[standard]>=0.49.0",
     "asyncpg>=0.31.0",
-    "prometheus-fastapi-instrumentator>=8.0.2",
-    "booktype>=1.5",
+    "prometheus-fastapi-instrumentator>=8.0.2"
 ]
 
 [project.optional-dependencies]
@@ -45,7 +45,9 @@ select = [
 ignore = ["E501"]  # Игнорируем длину строки (это делает форматтер)
 
 [tool.ruff.lint.per-file-ignores]
-# В тестах можно использовать магические числа и игнорировать некоторые правила
+
+
+
 "tests/**/*.py" = ["S101", "PLR2004"]
 
 [tool.mypy]
@@ -58,11 +60,14 @@ warn_redundant_casts = true
 warn_unused_ignores = true
 warn_return_any = true
 check_untyped_defs = true
-# Игнорируем импорты без типов (например, aiogram, booktype)
+
 ignore_missing_imports = true
 pretty = true
 
-# Можно исключить папки из проверки mypy
+
 [[tool.mypy.overrides]]
 module = "tests.*"
 ignore_errors = true
+
+[tool.fastapi]
+entrypoint = "src.college_parser.main:app"

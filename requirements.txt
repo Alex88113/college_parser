@@ -7,4 +7,4 @@ fastapi
 asyncpg
 uvicorn[standard]
 prometheus-fastapi-instrumentator
-redis
+redis>=5.0.0

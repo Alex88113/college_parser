@@ -1,8 +1,14 @@
+from datetime import datetime
 
 from src.college_parser.utils.validation_get_response import get_valid_schedule_default
 
 
 class TodaySchedule:
+    @staticmethod
+    def _formatter_date_today() -> str:
+        today = datetime.now()
+        return today.strftime("%Y-%m-%d")
+
     @staticmethod
     def _formatted_schedule_today(schedule_data: list[dict[str, str | int]]) -> str:
         """Форматирует расписание для вывода"""
@@ -11,16 +17,17 @@ class TodaySchedule:
 
         schedule: list[str] = []
         for data in schedule_data:
-            schedule.append(
-                f"📚Пара: {data.get('subject_name')} |👨‍🏫 Преподаватель: {data.get('teacher_name')}"
-            )
-            schedule.append(
-                f"🕐Начало {data.get('started_at')} | 🏁 Конец {data.get('finished_at')}"
-            )
-            schedule.append(f"🏛️Аудитория: {data.get('room_name')}")
-            schedule.append(
-                "----------------------------------------------------------------------"
-            )
+            if data.get("date") == TodaySchedule._formatter_date_today():
+                schedule.append(
+                    f"📚Пара: {data.get('subject_name')} |👨‍🏫 Преподаватель: {data.get('teacher_name')}"
+                )
+                schedule.append(
+                    f"🕐Начало {data.get('started_at')} | 🏁 Конец {data.get('finished_at')}"
+                )
+                schedule.append(f"🏛️Аудитория: {data.get('room_name')}")
+                schedule.append(
+                    "----------------------------------------------------------------------"
+                )
 
         return "\n".join(schedule)
 
