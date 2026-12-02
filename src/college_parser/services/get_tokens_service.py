@@ -6,7 +6,7 @@ from src.college_parser.utils.logger import logger
 from src.college_parser.utils.validation_post_response import get_valid_post_response
 
 
-async def get_tokens() -> dict[str, str]:
+async def get_tokens() -> dict[str, str | None]:
     redis_client = RedisService()
     try:
         await redis_client.create_pool()
