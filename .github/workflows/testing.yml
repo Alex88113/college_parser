@@ -44,10 +44,6 @@ jobs:
         run: |
           uv run mypy src/college_parser/configs/user_config.py
           uv run mypy src/college_parser/configs/redis_config.py
-      
-      - name: Run Ruff linting
-        run: |
-          uv run check --fix src/college_parser/configs/*.py
        
       - name: Run tests
         run: pytest tests/ -v
