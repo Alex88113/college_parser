@@ -13,7 +13,7 @@ class UserSettings(BaseSettings):
 
     model_config = SettingsConfigDict(
         env_file=".env",
-        extra="ignore",  # игнорировать лишние переменные в .env
+        extra="ignore",
         case_sensitive=True,
     )
 

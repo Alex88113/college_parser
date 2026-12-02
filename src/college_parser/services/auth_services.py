@@ -1,7 +1,7 @@
 
 import httpx
 
-from src.college_parser.configs.user_config import config_user, get_user_config
+from src.college_parser.configs.user_config import get_user_config
 from src.college_parser.headers.post_headers import get_post_headers
 from src.college_parser.services.redis_service import RedisService
 from src.college_parser.utils.logger import logger

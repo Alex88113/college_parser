@@ -1,14 +1,14 @@
 import httpx
 from httpx import Response
 
-from src.college_parser.configs.user_config import config_user
+from src.college_parser.configs.user_config import get_user_settings
 from src.college_parser.services.get_tokens_service import get_tokens
 from src.college_parser.utils.logger import logger
 
 
 class ParsingService:
     def __init__(self) -> None:
-        self._url: str = str(config_user.BASE_URL)
+        self._url: str = str(get_user_settings().BASE_URL)
 
     @staticmethod
     def _request_get_headers(token: str) -> dict[str, str]:
@@ -58,7 +58,7 @@ class ParsingService:
 async def get_parsing_schedule() -> list[dict[str, str | int]] | None:
     token = await get_tokens()
     parsing = ParsingService()
-    result_parsing = await parsing.get_parsing_data(token["access_token"])
+    result_parsing = await parsing.get_parsing_data(token["access_token"],)
     if result_parsing:
         return result_parsing
     else:

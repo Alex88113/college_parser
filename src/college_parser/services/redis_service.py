@@ -1,7 +1,7 @@
 import redis.asyncio as redis
 from redis.asyncio import Redis
 
-from src.college_parser.configs.redis_config import redis_config_settings
+from src.college_parser.configs.redis_config import get_redis_config
 from src.college_parser.models.redis_settings_shame import redis_settings
 from src.college_parser.utils.logger import logger
 
@@ -14,11 +14,11 @@ class RedisService:
         self._socket_timeout = redis_settings.socket_timeout
         self._socket_connect_timeout = redis_settings.socket_connect_timeout
 
-        self._host = redis_config_settings.REDIS_HOST
-        self._port = redis_config_settings.REDIS_PORT
-        self._db = redis_config_settings.REDIS_DB
-        self._password = (redis_config_settings.REDIS_PASSWORD,)
-        self._username = redis_config_settings.REDIS_USER
+        self._host = get_redis_config().REDIS_HOST
+        self._port = get_redis_config().REDIS_PORT
+        self._db = get_redis_config().REDIS_DB
+        self._password = get_redis_config().REDIS_PASSWORD
+        self._username = get_redis_config().REDIS_USER
 
         self._redis_client: Redis | None = None
 
