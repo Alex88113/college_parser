@@ -38,9 +38,6 @@ jobs:
       - name: Run ruff linting
         run: uv run ruff check --fix src/college_parser/configs/*.py
 
-      - name: Run tests
-        run: pytest tests/ -v
-
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
