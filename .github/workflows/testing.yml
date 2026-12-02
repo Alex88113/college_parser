@@ -35,8 +35,11 @@ jobs:
 
       - name: Create .env from secret
         run: echo "${{ secrets.SECRETS_FOR_TESTING }}" > .env
+        
       - name: Run ruff linting
-        run: uv run ruff check --fix src/college_parser/configs/*.py
-
+        run: |
+          uv run mypy src/college_parser/configs/user_config.py
+          uv run mypy src/college_parser/configs/redis_config.py
+      
       - name: Run tests
         run: pytest tests/ -v
