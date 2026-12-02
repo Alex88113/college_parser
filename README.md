@@ -1,6 +1,38 @@
+<div align="center">
+
 # 🎓 College Parser — Расписание IT-COLLEGE
 
-Асинхронный веб-сервис на FastAPI для получения расписания учебной группы. Интегрируется с внешним API колледжа, кэширует токены в Redis, автоматически обновляет их и отдаёт расписание в удобном HTML-формате.
+**Асинхронный веб-сервис на FastAPI для получения расписания учебной группы**
+
+Интегрируется с внешним API колледжа, кэширует токены в Redis, автоматически обновляет их и отдаёт расписание в удобном HTML-формате.
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)
+
+**FastAPI · Redis · PostgreSQL · Docker Compose · Nginx · Prometheus · Grafana · pytest**
+
+</div>
+
+---
+
+## 📑 Содержание
+
+| Основное | Детали |
+|:---------|:-------|
+| [🚀 Возможности](#-возможности) | [🐳 Docker-инфраструктура](#-docker-инфраструктура) |
+| [🛠 Стек технологий](#-стек-технологий) | [📊 Мониторинг](#-мониторинг) |
+| [📁 Структура проекта](#-структура-проекта) | [🧪 Тестирование](#-тестирование) |
+| [⚙️ Установка и запуск](#️-установка-и-запуск) | [📝 Логирование](#-логирование) |
+| [🌐 Эндпоинты](#-эндпоинты) | [🔧 Устранение неполадок](#-устранение-неполадок) |
+| | [📋 Полезные команды](#-полезные-команды) |
+| | [🔐 Безопасность](#-безопасность) |
 
 ---
 
@@ -16,29 +48,32 @@
 - ✅ CI/CD через GitHub Actions.
 - ✅ Логирование через loguru.
 
-- 🛠️ СТЕК Используемых технологий
-text
-Python 3.12         — язык разработки
-FastAPI             — асинхронный веб-фреймворк
-Pydantic            — валидация данных и настройки
-httpx               — асинхронный HTTP-клиент
-PostgreSQL          — реляционная база данных
-asyncpg             — асинхронный драйвер PostgreSQL
-Redis               — кэш и хранилище токенов
-redis.asyncio       — асинхронный клиент Redis
-Docker              — контейнеризация приложения
-Docker Compose      — оркестрация сервисов
-Nginx               — reverse-proxy
-Prometheus          — сбор метрик
-Grafana             — визуализация метрик
-loguru              — логирование
-pytest              — тестирование
-respx               — мокирование HTTP-запросов
-GitHub Actions      — CI/CD пайплайны
+---
 
-📁 Структура проекта
+## 🛠 Стек технологий
 
-```text
+| Технология | Роль |
+|:-----------|:-----|
+| **Python 3.12** | Язык разработки |
+| **FastAPI** | Асинхронный веб-фреймворк |
+| **Pydantic** | Валидация данных и настройки |
+| **httpx** | Асинхронный HTTP-клиент |
+| **PostgreSQL** | Реляционная база данных |
+| **asyncpg** | Асинхронный драйвер PostgreSQL |
+| **Redis** | Кэш и хранилище токенов |
+| **redis.asyncio** | Асинхронный клиент Redis |
+| **Docker / Docker Compose** | Контейнеризация и оркестрация |
+| **Nginx** | Reverse-proxy |
+| **Prometheus / Grafana** | Сбор и визуализация метрик |
+| **loguru** | Логирование |
+| **pytest / respx** | Тестирование и мокирование HTTP |
+| **GitHub Actions** | CI/CD пайплайны |
+
+---
+
+## 📁 Структура проекта
+
+```
 college_parser/
 │
 ├── 📂 src/college_parser/
@@ -92,54 +127,25 @@ college_parser/
 ├── 📦 requirements-testing.txt             # Зависимости для тестов
 ├── 🚀 run.py                               # Точка входа для запуска
 └── 📝 pyproject.toml                       # Метаданные проекта
-```
+
 ⚙️ Установка и запуск
-Требования
-Docker и Docker Compose
-
-WSL2 (если Windows)
-
-Python 3.12 (для локальной разработки)
+✅ Требования
+☑ Docker и Docker Compose
+☑ WSL2 (если Windows)
+☑ Python 3.12 (для локальной разработки)
 
 1. Клонировать репозиторий
-bash
 git clone https://github.com/Alex88113/college_parser.git
 cd college_parser
-2. Создать .env файл
+
+2. Создать .env
 Скопируй .env.example в .env и заполни своими данными:
-
-bash
 cp .env.example .env
-Пример .env:
 
-env
-# PostgreSQL
-PSQL_NAME=postgres
-PSQL_PASSWORD=postgres
-PSQL_PORT=5432
-PSQL_HOST=localhost
-COLLEGE_DATABASE=college_parser
-
-# Redis
-REDIS_HOST=redis
-REDIS_PORT=6379
-REDIS_DB=0
-
-# FastAPI
-FASTAPI_PORT=8000
-FASTAPI_HOST=0.0.0.0
-
-# Внешнее API колледжа
-JOURNAL_NAME=your_login
-JOURNAL_PASSWORD=your_password
-APP_KEY=your_app_key
-AUTH_URL=https://msapi.top-academy.ru/api/v2/auth/login
-BASE_URL=https://msapi.top-academy.ru/api/v2/schedule/operations/get-by-date
 3. Запустить проект
-bash
 docker compose up -d --build
+
 4. Проверить статус
-bash
 docker compose ps
 Все контейнеры должны быть в статусе Up.
 
@@ -150,8 +156,8 @@ docker compose ps
 /schedule/tomorrow	GET	Расписание на завтра
 /docs	GET	Swagger-документация
 /metrics	GET	Метрики для Prometheus
-Примеры запросов
-bash
+Примеры запросов:
+
 # Главная страница
 curl http://localhost:8000/
 
@@ -171,34 +177,25 @@ db	postgres:16-alpine	5432	PostgreSQL
 redis	redis:alpine	6379	Кэш и токены
 prometheus	prom/prometheus	9090	Сбор метрик
 grafana	grafana/grafana	3000	Визуализация
-Сеть
-Все сервисы объединены в сеть app_network (bridge). Контейнеры обращаются друг к другу по именам сервисов.
+Сеть: все сервисы объединены в app_network (bridge). Контейнеры обращаются друг к другу по именам сервисов.
 
-Volumes
+Volumes:
 postgres-data — данные PostgreSQL.
-
 redis-data — данные Redis.
-
 grafana_data — дашборды Grafana.
-
 prometheus_data — метрики Prometheus.
 
 📊 Мониторинг
 Prometheus: http://localhost:9090
-
 Grafana: http://localhost:3000 (логин/пароль: admin/admin)
 
-Метрики
+Метрики:
 http_requests_total — количество запросов.
-
 http_request_duration_seconds — время ответа.
-
 process_cpu_seconds_total — нагрузка на процессор.
-
 process_resident_memory_bytes — потребление памяти.
 
 🧪 Тестирование
-bash
 # Установить зависимости для тестов
 pip install -r requirements-testing.txt
 
@@ -207,8 +204,8 @@ pytest
 
 # С покрытием
 pytest --cov=src
-Структура тестов
-text
+Структура тестов:
+
 tests/
 ├── test_configs/       # Тесты конфигов
 ├── test_routers/       # Тесты роутов
@@ -224,8 +221,8 @@ Redis не подключается	Проверить REDIS_HOST=redis в .env
 Токены не обновляются	docker compose exec redis redis-cli ttl access_token
 Nginx отдаёт 502	docker compose logs nginx
 Контейнер падает	docker compose logs web --tail 50
+
 📋 Полезные команды
-bash
 # Логи всех сервисов
 docker compose logs -f
 
@@ -255,5 +252,5 @@ Alex88113
 
 GitHub: @Alex88113
 
+<div align="center">
 ⭐ Если проект был полезен — поставь звезду на GitHub!
-

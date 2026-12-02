@@ -1,5 +1,6 @@
 pydantic
 loguru
+httpx[httpx2]
 httpx
 aiogram
 pydantic-settings
