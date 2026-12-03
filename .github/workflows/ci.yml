@@ -24,7 +24,7 @@ jobs:
           uv pip install --system -r requirements.txt
           uv pip install --system -r requirements-dev.txt
 
-      - name: Run Ruf linting
+      - name: Run Ruff linting
         run: uv run ruff check --fix .
 
   mypy:
@@ -46,7 +46,7 @@ jobs:
           uv pip install --system -r requirements.txt
           uv pip install --system -r requirements-dev.txt
 
-      - name: Run Ruf linting
+      - name: Run Mypy static analization
         run: uv run mypy src/college_parser/configs/*.py
 
   test:
