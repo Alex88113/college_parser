@@ -1,11 +1,6 @@
-import os
-
 import pytest
-from dotenv import load_dotenv
 
 from src.college_parser.configs.user_config import get_user_settings
-
-load_dotenv()
 
 
 class TestValidConfig:
@@ -18,11 +13,11 @@ class TestValidConfig:
         """
         Подготавливаем данные из .env для тестов"""
         return {
-            "username": os.getenv("JOURNAL_NAME"),
-            "password": os.getenv("JOURNAL_PASSWORD"),
-            "application_key": os.getenv("APP_KEY"),
-            "auth_url": os.getenv("AUTH_URL"),
-            "base_url": os.getenv("BASE_URL"),
+            "username": secrests.JOURNAL_NAME,
+            "password": secrests.JOURNAL_PASSWORD,
+            "application_key": secrests.APP_KEY,
+            "auth_url": secrests.AUTH_URL,
+            "base_url": secrests.BASE_URL,
         }
 
     def test_username(self, get_env_data) -> None:
