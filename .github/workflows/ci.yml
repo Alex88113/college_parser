@@ -47,7 +47,7 @@ jobs:
           uv pip install --system -r requirements-dev.txt
 
       - name: Run Mypy static analization
-        run: uv run mypy src/college_parser/configs/*.py
+        run: uv run mypy src/college_parser
 
   test:
     runs-on: ubuntu-latest
