@@ -1,7 +1,7 @@
 
 import httpx
 
-from src.college_parser.configs.user_config import get_user_config
+from src.college_parser.configs.user_config import get_user_config, get_user_settings
 from src.college_parser.headers.post_headers import get_post_headers
 from src.college_parser.services.redis_service import RedisService
 from src.college_parser.utils.logger import logger
@@ -25,8 +25,8 @@ class AuthService:
             max_connections=self.max_connection,
         )
 
-        self.auth_url: str = str(get_user_config().AUTH_URL)
-        self.get_url: str = str(get_user_config().BASE_URL)
+        self.auth_url: str = str(get_user_settings().AUTH_URL)
+        self.get_url: str = str(get_user_settings().BASE_URL)
         self._client: httpx.AsyncClient | None = None
 
     async def _get_connection(self) -> httpx.AsyncClient:
