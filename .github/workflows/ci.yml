@@ -27,9 +27,31 @@ jobs:
       - name: Run Ruf linting
         run: uv run ruff check --fix .
 
+  mypy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python_version: '3.13'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+
+      - name: Install dependencies
+        run: |
+          uv pip install --system -r requirements.txt
+          uv pip install --system -r requirements-dev.txt
+
+      - name: Run Ruf linting
+        run: uv run mypy src/college_parser/configs/*.py
+
   test:
     runs-on: ubuntu-latest
-    needs: lint
+    needs: [lint, mypy]
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
@@ -52,7 +74,7 @@ jobs:
 
   push-image:
     runs-on: ubuntu-latest
-    needs: [lint, test]
+    needs: [lint, mypy, test]
     steps:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
