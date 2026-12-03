@@ -72,7 +72,7 @@ jobs:
       - name: Run tests
         run: uv run pytest tests/ -v
         env:
-            PSQL_USER: ${{ secrets.PSQL_PSQL_NAME }}
+            PSQL_NAME: ${{ secrets.PSQL_NAME }}
             PSQL_PASSWORD: ${{ secrets.PSQL_PASSWORD }}
             PSQL_HOST: ${{ secrets.PSQL_HOST }}
             PSQL_PORT: ${{ secrets.PSQL_PORT }}
