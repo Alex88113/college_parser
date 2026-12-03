@@ -71,6 +71,17 @@ jobs:
 
       - name: Run tests
         run: uv run pytest tests/ -v
+        env:
+            PSQL_USER: ${{ secrets.PSQL_PSQL_USER }}
+            PSQL_PASSWORD: ${{ secrets.PSQL_PASSWORD }}
+            PSQL_HOST: ${{ secrets.PSQL_HOST }}
+            PSQL_PORT: ${{ secrets.PSQL_PORT }}
+            DATABASE: ${{ secrets.DATABASE }}
+            JOURNAL_NAME: ${{ secrets.JOURNAL_NAME }}
+            JOURNAL_PASSWORD: ${{ secrets.JOURNAL_NAME }}
+            APP_KEY: ${{ secrets.APP_KEY }}
+            AUTH_URL: ${{ secrets.AUTH_URL }}
+            BASE_URL: ${{ secrets.BASE_URL }}
 
   push-image:
     runs-on: ubuntu-latest
