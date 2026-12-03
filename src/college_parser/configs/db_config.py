@@ -1,16 +1,13 @@
-from dotenv import load_dotenv
-from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-load_dotenv()
 
 
 class DBSettings(BaseSettings):
-    PSQL_NAME: str = Field(min_length=4)
-    PSQL_PASSWORD: str = Field(min_length=4)
-    PSQL_HOST: str = Field(min_length=4)
-    PSQL_PORT: int = Field(ge=0)
-    DATABASE: str = Field(min_length=5)
+    PSQL_NAME: str = 'postgres'
+    PSQL_PASSWORD: str = 'postgres'
+    PSQL_HOST: str = 'localhost'
+    PSQL_PORT: int = 5432
+    DATABASE: str = 'college_db'
 
     model_config = SettingsConfigDict(
         env_file=".env",
