@@ -15,11 +15,11 @@ class TestValidConfig:
         """
         Подготавливаем данные из .env для тестов"""
         return {
-            "username": os.getenv(secrests.JOURNAL_NAME),
-            "password": os.getenv(secrests.JOURNAL_PASSWORD),
-            "application_key": os.getenv(secrests.APP_KEY),
-            "auth_url": os.getenv(secrests.AUTH_URL),
-            "base_url": os.getenv(secrests.BASE_URL),
+            "username": os.getenv(secrets.JOURNAL_NAME),
+            "password": os.getenv(secrets.JOURNAL_PASSWORD),
+            "application_key": os.getenv(secrets.APP_KEY),
+            "auth_url": os.getenv(secrets.AUTH_URL),
+            "base_url": os.getenv(secrets.BASE_URL),
         }
 
     def test_username(self, get_env_data) -> None:
