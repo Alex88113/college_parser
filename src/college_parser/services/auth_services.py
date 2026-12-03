@@ -25,8 +25,8 @@ class AuthService:
             max_connections=self.max_connection,
         )
 
-        self.auth_url: str = str(config_user.AUTH_URL)
-        self.get_url: str = str(config_user.BASE_URL)
+        self.auth_url: str = str(get_user_config().AUTH_URL)
+        self.get_url: str = str(get_user_config().BASE_URL)
         self._client: httpx.AsyncClient | None = None
 
     async def _get_connection(self) -> httpx.AsyncClient:
