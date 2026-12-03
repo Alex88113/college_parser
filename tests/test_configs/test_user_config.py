@@ -18,7 +18,7 @@ class TestValidConfig:
             "username": secrets.JOURNAL_NAME, # noqa
             "password": secrets.JOURNAL_PASSWORD, # noqa
             "application_key": secrets.APP_KEY, # noqa
-            "auth_url": secrets.AUTH_URL), # noqa
+            "auth_url": secrets.AUTH_URL, # noqa
             "base_url": secrets.BASE_URL, # noqa
         }
 
